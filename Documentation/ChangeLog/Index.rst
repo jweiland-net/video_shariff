@@ -25,6 +25,9 @@ Version 5.1.5
 *   [TASK] Document Site Set, site setting and TypoScript record precedence
 *   [TASK] Add update instructions for version 5.0.0
 *   [BUGFIX] Fix broken link to the EXT: syntax in the documentation
+*   [BUGFIX] Fix Rector configuration for current Rector versions
+*   [TASK] Update esbuild to 0.28.1
+*   [TASK] Add PHP 8.5 to the CI test matrix
 
 Version 5.1.4
 =============
