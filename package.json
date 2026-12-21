@@ -10,7 +10,8 @@
   "scripts": {
     "build:js": "esbuild Resources/Public/JavaScript/VideoShariff.js --minify --target=es2020 --legal-comments=none --outfile=Resources/Public/JavaScript/VideoShariff.min.js",
     "watch:js": "npm run build:js -- --watch",
-    "verify:js": "npm run build:js && git diff --exit-code -- Resources/Public/JavaScript/VideoShariff.min.js"
+    "verify:js": "npm run build:js && git diff --exit-code -- Resources/Public/JavaScript/VideoShariff.min.js",
+    "build:css": "esbuild Resources/Public/Css/VideoShariff.css --minify --target=chrome80,firefox78,safari13 --legal-comments=none --outfile=Resources/Public/Css/VideoShariff.min.css"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"

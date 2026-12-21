@@ -1,4 +1,4 @@
 lib.video_shariff {
-  # cat=lib.video_shariff/basic/file/1; type=string; label=Default thumbnail when no video specific thumbnail can be fetched
+  # cat=lib.video_shariff/file/1; type=string; label=Default thumbnail when no video specific thumbnail can be fetched
   defaultThumbnail = EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png
 }

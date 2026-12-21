@@ -51,7 +51,12 @@ a.video-shariff-play:focus .video-shariff-preview-overlay{
   top: 3rem;
   margin: 0 auto;
   width: 80%;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
   font-weight: bold;
+  line-height: 1.4;
 }
 @media screen and (min-width: 800px) {
   .video-shariff-preview {
