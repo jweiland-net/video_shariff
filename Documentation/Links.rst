@@ -8,7 +8,7 @@ Links
 =====
 
 :TER:
-    https://typo3.org/extensions/repository/view/video_shariff
+    https://extensions.typo3.org/extension/video_shariff
 
 :Bug Tracker:
     https://github.com/jweiland-net/video_shariff/issues

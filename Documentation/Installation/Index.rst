@@ -7,6 +7,8 @@
 Installation
 ============
 
+`video_shariff` requires the system extension `fluid_styled_content`.
+
 Composer
 ========
 
@@ -56,4 +58,6 @@ over the ExtensionManager:
 Next step
 =========
 
-:ref:`Configure video_shariff <configuration>`.
+Add the :ref:`Site Set <sitesets>` of `video_shariff` to your site, or include
+its TypoScript in a :ref:`TypoScript record <typoscript>`. Without one of them
+`video_shariff` is not active in the frontend.

@@ -7,79 +7,95 @@
 TypoScript
 ==========
 
-`video_shariff` needs some basic TypoScript configuration. To do so you have
-to add an +ext template to either the root page of your website or to a
-specific page where you want to use the `video_shariff` functionality.
+..  tip::
+
+    On sites with a site configuration, use the :ref:`Site Set <sitesets>`
+    of `video_shariff` instead. Use **either** the Site Set **or** the
+    TypoScript record described here, not both.
+
+If your site uses TypoScript records, include the static TypoScript of
+`video_shariff` into the TypoScript record of either the root page of your
+website or a specific page where you want to use the `video_shariff`
+functionality.
 
 ..  rst-class:: bignums
 
-1.  Locate page
+1.  Open the TypoScript module
 
-    You have to decide where you want to insert the TypoScript template. Either
-    root page or page with the video output.
+    Open the module :guilabel:`Sites > TypoScript` and choose the page from
+    above in the page tree.
 
-2.  Create TypoScript template
+2.  Open the TypoScript record
 
-    Switch to template module and choose the specific page from above in the
-    pagetree. Choose `Click here to create an extension template` from the
-    right frame. In the TYPO3 community it is also known as "+ext template".
+    Choose :guilabel:`Edit TypoScript Record` from the module menu. If the
+    page has no TypoScript record yet, click on
+    :guilabel:`Create an additional TypoScript record`.
 
-3.  Add static template
+    Click on :guilabel:`Edit the whole TypoScript record`.
 
-    Choose `Info/Modify` from the upper selectbox and then click on `Edit the
-    whole template record` button below the little table. On tab `Includes`
-    locate the section `Include static (from extension)`. Use the search below
-    `Available items` to search for `video_shariff`. Hopefully just one record
-    is visible below. Choose it, to move that record to the left.
+3.  Include the TypoScript of `video_shariff`
 
-    ..  figure:: ../../Images/BasicConfiguration.png
-        :width: 300px
-        :alt: Configuration
+    Switch to the tab :guilabel:`Advanced Options` and locate the field
+    :guilabel:`Include TypoScript sets`. Use the search field above
+    :guilabel:`Available Items` to search for `video_shariff`. Choose
+    :guilabel:`Video shariff (video_shariff)`, to move it to
+    :guilabel:`Selected Items`.
+
+    ..  figure:: ../../Images/TypoScriptRecordIncludeSets.png
+        :class: with-border with-shadow
+        :zoom: lightbox
+        :alt: TypoScript record, tab "Advanced Options": "Video shariff
+            (video_shariff)" is listed under "Selected Items" of the field
+            "Include TypoScript sets"
+
+        The TypoScript of `video_shariff` is included in the TypoScript
+        record.
 
 4.  Save
 
-    If you want you can give that template a name on tab "General", save and
-    close it.
+    Save and close the TypoScript record.
 
-5.  Constants Editor
+5.  Constant Editor
 
-    Choose `Constant Editor` from the upper selectbox.
+    Choose :guilabel:`Constant Editor` from the module menu and select the
+    TypoScript record from above in :guilabel:`Selected record`.
 
-    ..  figure:: ../../Images/CustomThumbnailConstantEditor.png
-        :width: 300px
-        :alt: Constant editor
+    ..  figure:: ../../Images/ConstantEditor.png
+        :class: with-border with-shadow
+        :zoom: lightbox
+        :alt: Constant Editor with the constant
+            lib.video_shariff.defaultThumbnail in section "Files"
 
-6.  `video_shariff` constants
+        The constant of `video_shariff` in the Constant Editor.
 
-    Choose `lib.video_shariff` from the category selectbox to show just
-    `video_shariff` related constants
+6.  Configure constants
 
-7.  Configure constants
+    Adapt the constants to your needs and save them.
 
-    Adapt the constants to your needs.
+7.  Configure TypoScript
 
-8.  Configure TypoScript
+    As constants only allow modifying a fixed selection of TypoScript, you
+    can switch to :guilabel:`Edit TypoScript Record` again and add your own
+    `video_shariff` related configuration to the field :guilabel:`Setup`.
 
-    As constants will only allow modifiying a fixed selection of TypoScript you
-    also switch to `Info/Modify` again and click on `Setup`. Here you have
-    the possibility to configure all `video_shariff` related configuration.
+Constants
+=========
 
-Lib
-===
+..  confval:: lib.video_shariff.defaultThumbnail
 
-video_shariff.defaultThumbnail
-------------------------------
+    :type: string
+    :Default: ``EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png``
 
-Default: Value from Constants *EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png*
+    The default thumbnail is rendered when no video specific thumbnail can be
+    fetched. If set, this constant takes precedence over the site setting
+    :confval:`videoShariff.defaultThumbnail`.
 
-The default thumbnail is rendered when no video specific thumbnail can be
-fetched.
+    Example:
 
-Example:
+    ..  code-block:: typoscript
+        :caption: TypoScript constants
 
-..  code-block:: typoscript
-
-    lib.video_shariff.defaultThumbnail = EXT:site_package/Resources/Public/Images/FunnySunnyThumbnail.png*
+        lib.video_shariff.defaultThumbnail = EXT:my_sitepackage/Resources/Public/Images/FunnySunnyThumbnail.png
 
 Language
 ========
@@ -87,10 +103,11 @@ Language
 Override preview image text
 ---------------------------
 
-You can override the default preview image text and adding new languages via
-TypoScript setup.
+You can override the default preview image text and add new languages via
+TypoScript setup. This works with both the Site Set and the TypoScript record.
 
 ..  code-block:: typoscript
+    :caption: TypoScript setup
 
     plugin.tx_videoshariff._LOCAL_LANG.default.preview\.text = I am a custom preview text...
     plugin.tx_videoshariff._LOCAL_LANG.de.preview\.text = Ich bin ein angepasster Vorschautext...

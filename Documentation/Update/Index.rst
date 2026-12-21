@@ -7,6 +7,20 @@
 Update
 ======
 
+Update to version 5.0.0
+=======================
+
+Version 5.0.0 supports TYPO3 14 only.
+
+*   `video_shariff` ships a :ref:`Site Set <sitesets>`. On sites with a site
+    configuration, add the Site Set ``jweiland/video-shariff`` and remove
+    *Video shariff (video_shariff)* from :guilabel:`Include TypoScript sets` of
+    your TypoScript record. Do not use both.
+*   The fallback thumbnail can be configured with the site setting
+    :confval:`videoShariff.defaultThumbnail`. The TypoScript constant
+    :confval:`lib.video_shariff.defaultThumbnail` still works and takes
+    precedence over the site setting, if it is set.
+
 Update to version 4.0.0
 =======================
 
