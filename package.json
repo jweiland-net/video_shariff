@@ -14,7 +14,7 @@
     "build:css": "esbuild Resources/Public/Css/VideoShariff.css --minify --target=chrome80,firefox78,safari13 --legal-comments=none --outfile=Resources/Public/Css/VideoShariff.min.css"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.28.1"
   },
   "engines": {
     "node": ">=20"
