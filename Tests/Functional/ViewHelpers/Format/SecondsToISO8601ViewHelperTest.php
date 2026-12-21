@@ -23,6 +23,10 @@ use TYPO3Fluid\Fluid\View\TemplateView;
 #[CoversClass(SecondsToISO8601ViewHelper::class)]
 final class SecondsToISO8601ViewHelperTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = [
+        'fluid_styled_content',
+    ];
+
     protected array $testExtensionsToLoad = [
         'typo3conf/ext/video_shariff',
     ];

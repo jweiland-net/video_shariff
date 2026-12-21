@@ -28,6 +28,10 @@ use TYPO3Fluid\Fluid\View\TemplateView;
 #[UsesTrait(GetCoreFileReferenceTrait::class)]
 final class VideoCreationDateViewHelperTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = [
+        'fluid_styled_content',
+    ];
+
     protected array $testExtensionsToLoad = [
         'typo3conf/ext/video_shariff',
     ];
