@@ -13,7 +13,7 @@ extension and provides the site setting :confval:`videoShariff.defaultThumbnail`
 
 ..  note::
 
-    The Site Set key for this extension is ``jweiland/video-shariff``.
+    The Site Set key for this extension is `jweiland/video-shariff`.
     It is defined in :file:`EXT:video_shariff/Configuration/Sets/video-shariff/config.yaml`.
 
 Why the Site Set must be added
@@ -81,7 +81,7 @@ as a dependency in the site's :file:`config/sites/<site-identifier>/config.yaml`
       - jweiland/video-shariff
 
 If your site package provides its own Site Set, you can add
-``jweiland/video-shariff`` to the ``dependencies`` of that set instead.
+`jweiland/video-shariff` to the `dependencies` of that set instead.
 
 Available settings
 ==================
@@ -92,7 +92,7 @@ The Site Set defines its settings in
 ..  confval:: videoShariff.defaultThumbnail
 
     :type: string
-    :Default: ``EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png``
+    :Default: `EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png`
 
     Fallback thumbnail that is rendered as preview image whenever no
     video-specific thumbnail can be fetched from the provider (for example
@@ -100,14 +100,14 @@ The Site Set defines its settings in
     fails). The value is an :ref:`EXT: path <t3coreapi:resources-server-side-ext>`.
 
     The TypoScript of `video_shariff` passes the value to the templates of
-    `fluid_styled_content` (``lib.contentElement.settings.video_shariff.defaultThumbnail``)
-    and `news` (``plugin.tx_news.settings.video_shariff.defaultThumbnail``).
-    There it is used as argument ``fallbackThumbnailFile`` of
+    `fluid_styled_content` (`lib.contentElement.settings.video_shariff.defaultThumbnail`)
+    and `news` (`plugin.tx_news.settings.video_shariff.defaultThumbnail`).
+    There it is used as argument `fallbackThumbnailFile` of
     :php:`VideoPreviewImageViewHelper`.
 
     ..  important::
 
-        If the TypoScript constant ``lib.video_shariff.defaultThumbnail`` is
+        If the TypoScript constant `lib.video_shariff.defaultThumbnail` is
         set, for example because the :ref:`TypoScript record <typoscript>` of
         `video_shariff` is included, the constant takes precedence over this
         site setting.
@@ -169,7 +169,7 @@ active by:
 
 *   Opening the module :guilabel:`Sites > TypoScript > Active TypoScript`,
     selecting a page of the site and checking that
-    ``lib.contentElement.settings.video_shariff.defaultThumbnail`` is set in
+    `lib.contentElement.settings.video_shariff.defaultThumbnail` is set in
     the TypoScript setup.
 *   Rendering a page that contains a YouTube or Vimeo video: the video must
     be replaced by the preview image of `video_shariff` instead of being

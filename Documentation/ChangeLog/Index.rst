@@ -10,13 +10,13 @@ ChangeLog
 Version 5.1.5
 =============
 
-*   [BUGFIX] Assign Site Set setting ``videoShariff.defaultThumbnail`` to its
-    category ``Video Shariff`` in the site settings editor
-*   [BUGFIX] Fix category syntax of constant ``lib.video_shariff.defaultThumbnail``
+*   [BUGFIX] Assign Site Set setting `videoShariff.defaultThumbnail` to its
+    category `Video Shariff` in the site settings editor
+*   [BUGFIX] Fix category syntax of constant `lib.video_shariff.defaultThumbnail`
     for the Constant Editor
-*   [BUGFIX] Add missing Composer dependency ``typo3/cms-fluid-styled-content``
+*   [BUGFIX] Add missing Composer dependency `typo3/cms-fluid-styled-content`
 *   [BUGFIX] Keep the preview text readable on every theme with an explicit
-    text colour and background
+    text color and background
 *   [BUGFIX] Render the video player in the size of the preview image after
     the click
 *   [TASK] Update documentation for TYPO3 14 backend modules and labels
@@ -61,18 +61,18 @@ Version 5.1.0
 Version 5.0.0
 =============
 
-*   [FEATURE] Added Site Set setting ``videoShariff.defaultThumbnail`` (category
-    ``videoShariff``) so the fallback thumbnail used when no provider-specific
+*   [FEATURE] Added Site Set setting `videoShariff.defaultThumbnail` (category
+    `videoShariff`) so the fallback thumbnail used when no provider-specific
     preview image can be fetched is now configurable per-site from the backend
     Settings editor or from the site's :file:`settings.yaml`, in addition to the
-    ``lib.video_shariff.defaultThumbnail`` constant.
+    `lib.video_shariff.defaultThumbnail` constant.
 *   [TASK] Compatibility fixes for TYPO3 14.
-*   [TASK] Replaced deprecated ``renderStatic()`` with instance ``render()`` method in all ViewHelpers.
-*   [TASK] Constructor injection of ``OnlineMediaHelperRegistry`` in ``VideoPreviewImageViewHelper`` and ``VideoPublicUrlViewHelper``.
-*   [TASK] Replaced deprecated ``StandaloneView`` with ``RenderingContextFactory`` + ``TemplateView`` in functional tests.
-*   [TASK] Updated ``GetOnlineMediaHelperTrait`` — deprecated in favour of direct constructor injection.
-*   [TASK] Bumped ``phpstan/phpstan`` requirement to ``^2.0``.
-*   [TASK] Bumped ``typo3/coding-standards`` requirement to ``^0.9``.
+*   [TASK] Replaced deprecated `renderStatic()` with instance `render()` method in all ViewHelpers.
+*   [TASK] Constructor injection of `OnlineMediaHelperRegistry` in `VideoPreviewImageViewHelper` and `VideoPublicUrlViewHelper`.
+*   [TASK] Replaced deprecated `StandaloneView` with `RenderingContextFactory` + `TemplateView` in functional tests.
+*   [TASK] Updated `GetOnlineMediaHelperTrait` — deprecated in favor of direct constructor injection.
+*   [TASK] Bumped `phpstan/phpstan` requirement to `^2.0`.
+*   [TASK] Bumped `typo3/coding-standards` requirement to `^0.9`.
 *   [TASK] Updated PHPUnit XML schema reference to version 11.5.
 *   [TASK] Added PHP 8.4 to CI matrix.
 

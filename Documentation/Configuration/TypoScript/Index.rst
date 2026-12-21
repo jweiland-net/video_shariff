@@ -84,7 +84,7 @@ Constants
 ..  confval:: lib.video_shariff.defaultThumbnail
 
     :type: string
-    :Default: ``EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png``
+    :Default: `EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png`
 
     The default thumbnail is rendered when no video specific thumbnail can be
     fetched. If set, this constant takes precedence over the site setting
