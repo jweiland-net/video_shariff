@@ -31,7 +31,8 @@
 	},
 	"require": {
 		"php": "^8.2",
-		"typo3/cms-core": "^14.3"
+		"typo3/cms-core": "^14.3",
+		"typo3/cms-fluid-styled-content": "^14.3"
 	},
 	"require-dev": {
 		"ergebnis/composer-normalize": "^2.44",
@@ -59,7 +60,7 @@
 				"providesPackages": {}
 			},
 			"extension-key": "video_shariff",
-			"version": "5.1.4",
+			"version": "5.1.5",
 			"web-dir": ".Build/public"
 		}
 	}

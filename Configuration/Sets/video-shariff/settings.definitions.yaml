@@ -1,9 +1,10 @@
 categories:
   videoShariff:
-    label: 'video-shariff'
+    label: 'Video Shariff'
 
 settings:
   videoShariff.defaultThumbnail:
     type: string
+    category: videoShariff
     label: 'Default thumbnail when no video specific thumbnail can be fetched'
     default: 'EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png'

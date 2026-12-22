@@ -9,13 +9,13 @@ declare(strict_types=1);
  * LICENSE file that was distributed with this source code.
  */
 
-use Rector\CodingStyle\Rector\Encapsed\EncapsedStringsToSprintfRector;
 use Rector\Config\RectorConfig;
 use Rector\Php81\Rector\FuncCall\NullToStrictStringFuncCallArgRector;
 use Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector;
 use Rector\ValueObject\PhpVersion;
 use Ssch\TYPO3Rector\CodeQuality\General\ExtEmConfRector;
 use Ssch\TYPO3Rector\Configuration\Typo3Option;
+use Ssch\TYPO3Rector\Notifications\Christmas2026;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 use Ssch\TYPO3Rector\Set\Typo3SetList;
 
@@ -45,13 +45,11 @@ return RectorConfig::configure()
         ExtEmConfRector::TYPO3_VERSION_CONSTRAINT => '14.3.0-14.3.99',
         ExtEmConfRector::ADDITIONAL_VALUES_TO_BE_REMOVED => [],
     ])
-    ->withConfiguredRule(EncapsedStringsToSprintfRector::class, [
-        'always' => true,
-        // force sprintf even for simple cases
-    ])
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
     ->withSkip([
         NullToStrictStringFuncCallArgRector::class,
+        // Notification rule of TYPO3 Rector, which exits with code 1 and breaks every run
+        Christmas2026::class,
         // Avoid stripping class types from mock properties to keep IDE autocomplete working in functional tests
         TypedPropertyFromCreateMockAssignRector::class => [
             '*/Tests/Functional/*',

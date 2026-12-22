@@ -34,7 +34,9 @@ Download and install `video_shariff` with the extension manager module.
 
 ### 2.2 Minimal setup
 
-1) Include the static TypoScript of the extension.
+1) Add the Site Set `jweiland/video-shariff` to your site configuration, or
+   include the static TypoScript of the extension in your TypoScript record
+   (not both).
 2) Clear Cache.
 
 ## 3 Development
@@ -63,6 +65,7 @@ Available scripts:
 | `npm run build:js`  | Bundle + minify `VideoShariff.js` into `VideoShariff.min.js` (ES2020 target). |
 | `npm run watch:js`  | Same as `build:js`, re-running on every source change.                        |
 | `npm run verify:js` | Rebuild and fail if the committed `VideoShariff.min.js` is out of date.       |
+| `npm run build:css` | Minify `VideoShariff.css` into `VideoShariff.min.css`.                        |
 
 Whenever you edit `VideoShariff.js`, rebuild and commit the regenerated
 `VideoShariff.min.js` in the same commit. CI runs `npm run verify:js` on every

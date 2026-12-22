@@ -7,143 +7,157 @@
 Site Sets
 =========
 
-Starting with TYPO3 v13, TYPO3 introduced *Site Sets* as the modern
-replacement for the classic "Include static (from extensions)" mechanism.
-`video_shariff` ships its own Site Set which bundles the TypoScript,
-TSconfig and settings the extension needs at runtime. Registering this
-Site Set with your site configuration is the recommended way to enable
-`video_shariff` on TYPO3 v13 and later.
+`video_shariff` ships a *Site Set*. Adding it to your site is the recommended
+way to enable `video_shariff`. The Site Set imports the TypoScript of the
+extension and provides the site setting :confval:`videoShariff.defaultThumbnail`.
 
 ..  note::
 
-    The Site Set key for this extension is ``jweiland/video-shariff``.
+    The Site Set key for this extension is `jweiland/video-shariff`.
     It is defined in :file:`EXT:video_shariff/Configuration/Sets/video-shariff/config.yaml`.
 
 Why the Site Set must be added
 ==============================
 
-Adding the Site Set is **mandatory** for `video_shariff` to work correctly
-on TYPO3 v13+ sites. Without it, none of the extension's TypoScript is
-loaded, which has the following consequences:
+`video_shariff` only works if its TypoScript is loaded, either by the Site Set
+or by the :ref:`TypoScript record <typoscript>`. Without it:
 
-*   The Shariff-wrapped video output (two-click privacy layer) is not
-    rendered - videos from YouTube and Vimeo would be embedded directly,
-    defeating the entire purpose of `video_shariff`.
-*   The preview image rendering (thumbnail + overlay text) is not
-    initialized, so the ``VideoPublicUrlViewHelper`` and
-    ``VideoPreviewImageViewHelper`` have no configuration to fall back to.
-*   Constants such as ``lib.video_shariff.defaultThumbnail`` and the
-    language overrides for the preview text are not available.
-*   The plugin's frontend assets (JavaScript, CSS) are not included.
+*   The partial root paths of `video_shariff` are not registered, so
+    `fluid_styled_content` and `news` keep rendering their own video
+    partials. Videos from YouTube and Vimeo are embedded directly, without
+    the preview image and without the click that loads the third-party
+    content.
+*   The CSS and JavaScript of `video_shariff` are not loaded, because they are
+    added by these partials.
+*   The fallback thumbnail is not passed to the templates.
 
-In short: if the Site Set is not added, the extension is installed but
-**silently inactive** on the frontend. Adding the Site Set is therefore a
-required step, not an optional one.
+In short: if neither the Site Set nor the TypoScript record is added, the
+extension is installed but **silently inactive** on the frontend.
 
 Adding the Site Set via the backend
 ===================================
 
 ..  rst-class:: bignums
 
-1.  Open Site Management
+1.  Open the site configuration
 
-    In the TYPO3 backend, navigate to the :guilabel:`Site Management`
-    module on the left and choose :guilabel:`Sites`.
+    In the TYPO3 backend, open the module :guilabel:`Sites > Setup`.
 
-2.  Edit the site configuration
+2.  Edit the site
 
-    Select the site for which `video_shariff` should be activated and open
-    it for editing.
+    Click on the site for which `video_shariff` should be activated to edit
+    its configuration.
 
-3.  Switch to the "Sets for this Site" tab
+3.  Select *Video Shariff*
 
-    Within the site configuration, switch to the tab :guilabel:`Sets for
-    this Site` (in some installations labelled :guilabel:`Site Sets`).
-
-4.  Select *Video Shariff*
-
-    From the list of available Site Sets, activate :guilabel:`Video
-    Shariff` (internal key ``jweiland/video-shariff``). The label is
-    defined by the extension in :file:`Configuration/Sets/video-shariff/config.yaml`.
+    On the tab :guilabel:`General`, locate the field
+    :guilabel:`Sets for this Site`. Choose :guilabel:`Video Shariff
+    [jweiland/video-shariff]` from :guilabel:`Available Items`, to move it to
+    :guilabel:`Selected Items`.
 
     ..  figure:: ../../Images/SiteSetConfiguration.png
-        :width: 600px
-        :alt: Adding the video_shariff Site Set in the TYPO3 site configuration
+        :class: with-border with-shadow
+        :zoom: lightbox
+        :alt: Site configuration in the module Sites > Setup. The field "Sets
+            for this Site" on tab "General" lists "Video Shariff
+            [jweiland/video-shariff]" under "Selected Items".
 
-        Enabling the *Video Shariff* Site Set for a site in the TYPO3
-        Site Management module.
+        The Site Set *Video Shariff* is added to the site.
 
-5.  Save
+4.  Save
 
-    Save the site configuration. TYPO3 will flush the relevant caches so
-    the Site Set takes effect immediately on the next frontend request.
+    Save and close the site configuration.
 
 Adding the Site Set via YAML
 ============================
 
-If you manage your site configuration in version control, you can add
-`video_shariff` as a dependency directly in the site's
-:file:`config.yaml`:
+If you manage your site configuration in version control, add the Site Set
+as a dependency in the site's :file:`config/sites/<site-identifier>/config.yaml`:
 
 ..  code-block:: yaml
+    :caption: config/sites/<site-identifier>/config.yaml
 
     dependencies:
       - jweiland/video-shariff
 
-This is equivalent to selecting the Site Set in the backend and is the
-preferred approach for site packages that are deployed via Composer.
+If your site package provides its own Site Set, you can add
+`jweiland/video-shariff` to the `dependencies` of that set instead.
 
 Available settings
 ==================
 
-The Site Set exposes its configuration through
-:file:`Configuration/Sets/video-shariff/settings.definitions.yaml`. The
-settings are grouped under the ``videoShariff`` category and can be
-edited from the TYPO3 backend via :guilabel:`Site Management` →
-:guilabel:`Settings`, or overridden per-site in the site's
-:file:`config.yaml` / :file:`settings.yaml`.
+The Site Set defines its settings in
+:file:`EXT:video_shariff/Configuration/Sets/video-shariff/settings.definitions.yaml`.
 
 ..  confval:: videoShariff.defaultThumbnail
 
     :type: string
-    :Default: ``EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png``
+    :Default: `EXT:video_shariff/Resources/Public/Images/DefaultThumbnail.png`
 
-    Fallback thumbnail that is rendered in the Shariff preview overlay
-    whenever no video-specific thumbnail can be fetched from the provider
-    (for example when YouTube or Vimeo does not return a preview image,
-    or when the upstream request fails). The value is an
-    :ref:`EXT: path <t3coreapi:typoscript-syntax-file-includes>` resolved
-    at render time by :php:`VideoPreviewImageViewHelper` via its
-    ``fallbackThumbnailFile`` argument.
+    Fallback thumbnail that is rendered as preview image whenever no
+    video-specific thumbnail can be fetched from the provider (for example
+    when YouTube or Vimeo does not return a preview image, or when the request
+    fails). The value is an :ref:`EXT: path <t3coreapi:resources-server-side-ext>`.
 
-    The setting is consumed by the TypoScript constant
-    ``lib.contentElement.settings.video_shariff.defaultThumbnail`` for
-    ``fluid_styled_content`` and by
-    ``plugin.tx_news.settings.video_shariff.defaultThumbnail`` for the
-    ``news`` partial, both wired up in
-    :file:`Configuration/TypoScript/setup.typoscript`.
+    The TypoScript of `video_shariff` passes the value to the templates of
+    `fluid_styled_content` (`lib.contentElement.settings.video_shariff.defaultThumbnail`)
+    and `news` (`plugin.tx_news.settings.video_shariff.defaultThumbnail`).
+    There it is used as argument `fallbackThumbnailFile` of
+    :php:`VideoPreviewImageViewHelper`.
 
-    **Overriding it**
+    ..  important::
 
-    Either adjust the value in the backend Settings editor, or set it in
-    your site package's :file:`config.yaml`:
+        If the TypoScript constant `lib.video_shariff.defaultThumbnail` is
+        set, for example because the :ref:`TypoScript record <typoscript>` of
+        `video_shariff` is included, the constant takes precedence over this
+        site setting.
+
+    **Overriding it in the backend**
+
+    ..  rst-class:: bignums
+
+    1.  Open the site settings
+
+        In the module :guilabel:`Sites > Setup`, click on
+        :guilabel:`Edit site settings` of your site.
+
+    2.  Change the value
+
+        Open the category :guilabel:`Video Shariff` and enter the
+        `EXT:` path of your own fallback thumbnail.
+
+        ..  figure:: ../../Images/SiteSettings.png
+            :class: with-border with-shadow
+            :zoom: lightbox
+            :alt: Site settings editor with the category "Video Shariff" and
+                the setting "Default thumbnail when no video specific thumbnail
+                can be fetched"
+
+            The setting :confval:`videoShariff.defaultThumbnail` in the site
+            settings editor.
+
+    3.  Save
+
+        Save the settings.
+
+    **Overriding it in YAML**
 
     ..  code-block:: yaml
+        :caption: config/sites/<site-identifier>/settings.yaml
 
-        settings:
-          videoShariff:
-            defaultThumbnail: 'EXT:my_sitepackage/Resources/Public/Images/VideoFallback.jpg'
+        videoShariff:
+          defaultThumbnail: 'EXT:my_sitepackage/Resources/Public/Images/VideoFallback.jpg'
 
-Relationship to the legacy TypoScript include
-=============================================
+Relationship to the TypoScript record
+=====================================
 
-On TYPO3 v12 and earlier, `video_shariff` was activated by adding the
-static template *Video shariff (video_shariff)* to a TypoScript template
-record - see :ref:`typoscript`. On TYPO3 v13+ the Site Set replaces that
-include; you should **not** add both, as the Site Set already imports
-the same TypoScript via:
+`video_shariff` still provides the static TypoScript *Video shariff
+(video_shariff)* for sites that use a :ref:`TypoScript record <typoscript>`.
+Use **either** the Site Set **or** the TypoScript record, not both: the Site Set
+imports the same TypoScript setup via:
 
 ..  code-block:: typoscript
+    :caption: EXT:video_shariff/Configuration/Sets/video-shariff/setup.typoscript
 
     @import 'EXT:video_shariff/Configuration/TypoScript/setup.typoscript'
 
@@ -153,9 +167,10 @@ Verifying the Site Set is active
 After saving the site configuration you can verify that the Site Set is
 active by:
 
-*   Opening the :guilabel:`Template` module, selecting a page within the
-    site and checking that ``lib.video_shariff`` constants appear in the
-    Constant Editor.
-*   Rendering a page that contains a YouTube or Vimeo video - the video
-    must now be wrapped by the Shariff preview image instead of being
+*   Opening the module :guilabel:`Sites > TypoScript > Active TypoScript`,
+    selecting a page of the site and checking that
+    `lib.contentElement.settings.video_shariff.defaultThumbnail` is set in
+    the TypoScript setup.
+*   Rendering a page that contains a YouTube or Vimeo video: the video must
+    be replaced by the preview image of `video_shariff` instead of being
     embedded directly.
